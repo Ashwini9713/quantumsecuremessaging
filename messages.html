@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Messages - Quantum Secure Chat</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+
+<body>
+
+<h2>Your Messages</h2>
+
+<div class="table-container">
+<table border="1">
+
+<tr>
+<th>Sender</th>
+<th>Receiver</th>
+<th>Message</th>
+<th>Encrypted</th>
+<th>Key</th>
+<th>QBER</th>
+<th>Status</th>
+<th>Hash</th>
+<th>Time</th>
+<th>Expiry</th>
+<th>File</th>
+<th>Actions</th>
+</tr>
+
+{% for m in messages %}
+
+<tr>
+<td>{{ m.sender }}</td>
+<td>{{ m.receiver }}</td>
+<td>{{ m.message }}</td>
+<td>{{ m.encrypted }}</td>
+<td>{{ m.key }}</td>
+<td>{{ m.qber }}</td>
+<td>{{ m.status }}</td>
+<td>{{ m.integrity or "" }}</td>
+<td>{{ m.timestamp }}</td>
+<td>{{ m.expiry_time }}</td>
+<td>
+  {% if m.file_name %}
+    <a href="/download/{{ m.id }}">{{ m.file_name }}</a>
+  {% endif %}
+</td>
+<td>
+      <form method="post" action="/decrypt" style="display:inline">
+        <input type="hidden" name="msg_id" value="{{ m.id }}">
+        <button type="submit">Decrypt</button>
+      </form>
+      <a href="/delete/{{ m.id }}">Delete</a>
+    </td>
+</tr>
+
+{% endfor %}
+
+</table>
+</div>
+
+<div style="text-align: center; margin-top: 20px;">
+    <a href="/dashboard" style="color: #38bdf8; font-weight: bold;">Send New Message</a> | 
+    <a href="/messages" style="color: #38bdf8; font-weight: bold;">Refresh Messages</a>
+</div>
+
+<div class="logout-link">
+<a href="/logout">Logout</a>
+</div>
+
+</body>
+</html>

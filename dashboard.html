@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<title>Dashboard</title>
+<link rel="stylesheet" href="/static/style.css">
+
+</head>
+
+<body>
+
+<h2>Quantum Secure Messaging Dashboard</h2>
+
+<div class="quantum-info">
+<p><b>Shared Key:</b> {{ key }}</p>
+<p><b>QBER:</b> {{ qber }}</p>
+<p><b>Status:</b> {{ status }}</p>
+</div>
+
+<form action="/send" method="POST" enctype="multipart/form-data">
+
+<input type="text" name="receiver" placeholder="Receiver username">
+
+<input type="text" name="message" placeholder="Enter message">
+<br>
+<label>Expiry: 
+  <select name="expiry">
+    <option value="1">1 hour</option>
+    <option value="24">24 hours</option>
+    <option value="168">1 week</option>
+  </select>
+</label>
+<br>
+<label><input type="checkbox" name="attack"> Simulate Eavesdropper Attack</label>
+<br>
+<input type="file" name="file">
+
+<button type="submit">Send Secure Message</button>
+
+</form>
+
+<div style="text-align: center; margin: 20px 0;">
+    <a href="/messages" style="color: #38bdf8; font-weight: bold; font-size: 18px;">View Your Messages</a>
+</div>
+
+<div class="logout-link">
+<a href="/logout">Logout</a>
+</div>
+
+</body>
+</html>
